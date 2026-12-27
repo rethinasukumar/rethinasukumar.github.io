@@ -1,12 +1,12 @@
 ---
 title: "RAIOS — Your Personal Distributed Cloud"
-summary: "Don't Mock the Cloud. Run It. A persistent Kubernetes developer cloud (Postgres, FerretDB, Redis, S3, OCI Registry, ZTrust, Fiber) across Windows, macOS, and Linux in ~464 MiB RAM."
+summary: "Don't Mock the Cloud. Run It. A persistent Kubernetes cloud region on a laptop — PostgreSQL, FerretDB, Redis, S3, and OCI Registry across Windows, macOS, and Linux."
 category: "Core Platform"
 featured: true
 order: 1
 period: "Active Open-Source Project"
-impact: "~464 MiB RAM footprint · Full persistent K8s multi-cloud region on a laptop"
-tags: ["Kubernetes", "PostgreSQL", "FerretDB", "Redis", "S3", "OCI Registry", "ZTrust", "Fiber", "AWS/GCP/Azure APIs"]
+impact: "~464 MiB RAM for stateful services · 0 MiB cluster overhead for local AI diagnostics"
+tags: ["Kubernetes", "PostgreSQL", "FerretDB", "Redis", "S3", "OCI Registry", "AWS/GCP/Azure APIs"]
 liveUrl: "https://www.getraios.io/"
 repoUrl: "https://github.com/rethinasukumar/raios"
 ---

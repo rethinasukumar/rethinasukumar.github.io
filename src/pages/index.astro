@@ -25,10 +25,10 @@ const formatDate = (date: Date) =>
       </h1>
 
       <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
-        I spend my days keeping large-scale cloud and data platforms reliable under pressure — and my spare time
-        building <a href="/projects/raios" class="text-gray-900 dark:text-white font-medium underline decoration-blue-500/50 underline-offset-4 hover:text-blue-600 dark:hover:text-sky-400">RAIOS</a>,
+        I keep large-scale cloud and data platforms reliable under pressure across banking, telecom, and insurance.
+        I also build <a href="/projects/raios" class="text-gray-900 dark:text-white font-medium underline decoration-blue-500/50 underline-offset-4 hover:text-blue-600 dark:hover:text-sky-400">RAIOS</a> —
         a personal distributed Kubernetes cloud that runs persistent data services and local AI diagnostics on a
-        single laptop.
+        single laptop. Add a second machine, and it becomes a distributed region with failover.
       </p>
 
       <div class="flex flex-wrap gap-3 pt-1">
@@ -36,14 +36,35 @@ const formatDate = (date: Date) =>
           href="/projects"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-gray-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-gray-800 dark:hover:bg-sky-400 transition-colors"
         >
-          Explore Projects
+          View RAIOS &amp; Projects
           <span aria-hidden="true">→</span>
         </a>
         <a
           href="/about"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-gray-400 dark:hover:border-gray-600 transition-colors"
         >
-          About &amp; Experience
+          Full Background
+        </a>
+      </div>
+    </section>
+
+    <!-- Advisory & Engineering Leadership Strip (moved right under Hero) -->
+    <section aria-labelledby="leadership-heading" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="leadership-heading" class="text-sm font-bold text-gray-900 dark:text-white">
+            Advisory, Enablement &amp; Technical Leadership
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+            Advised <strong>1,000+ channel partners &amp; enterprise teams</strong> across APAC on high-availability
+            cloud and data designs. Trained <strong>500+ engineers</strong> in production database fundamentals.
+          </p>
+        </div>
+        <a
+          href="/about"
+          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-sky-400 hover:underline"
+        >
+          Full background →
         </a>
       </div>
     </section>
@@ -88,8 +109,8 @@ const formatDate = (date: Date) =>
           </h2>
           <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
             <strong class="text-white">Don't Mock the Cloud. Run It.</strong> A persistent local Kubernetes control plane
-            running PostgreSQL, FerretDB, Redis, Silo S3, OCI Registry, ZTrust, and Fiber with multi-cloud API
-            compatibility plus zero-overhead local AI diagnostics (<code class="text-sky-300">raios ai</code> /
+            running PostgreSQL, FerretDB, Redis, Silo S3, OCI Registry, Zero Trust identity, and secure mesh networking
+            with multi-cloud API compatibility plus zero-overhead local AI diagnostics (<code class="text-sky-300">raios ai</code> /
             <code class="text-sky-300">raios diagnose</code>).
           </p>
         </div>
@@ -161,28 +182,6 @@ raios region init &amp;&amp; raios region deploy</code></pre>
             </p>
           </a>
         ))}
-      </div>
-    </section>
-
-    <!-- Advisory & Engineering Leadership Strip -->
-    <section aria-labelledby="leadership-heading" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 id="leadership-heading" class="text-sm font-bold text-gray-900 dark:text-white">
-            Advisory, Enablement &amp; Technical Leadership
-          </h2>
-          <p class="mt-1 text-xs text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
-            Beyond hands-on architecture and operations, I've advised <strong>1,000+ channel partners &amp; enterprise
-            teams</strong> across APAC on high-availability cloud/data designs and trained <strong>500+ engineers</strong>
-            in production database fundamentals.
-          </p>
-        </div>
-        <a
-          href="/about"
-          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-sky-400 hover:underline"
-        >
-          Full background →
-        </a>
       </div>
     </section>
 

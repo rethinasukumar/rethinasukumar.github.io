@@ -5,7 +5,7 @@ export const profile = {
   role: 'Cloud & Data Platform Architect',
   headline: 'Building resilient cloud platforms, distributed data systems, and local-first infrastructure.',
   location: 'Singapore',
-  bio: 'Building RAIOS in my spare time. Always looking for ways to make stateful infrastructure simpler.',
+  bio: 'Building RAIOS — a real cloud region on your laptop. I make stateful infrastructure simpler.',
   email: 'rethinakumars@gmail.com',
   links: {
     github: 'https://github.com/rethinasukumar',
@@ -24,7 +24,7 @@ export const profile = {
       title: 'Cloud Architecture & Platform Engineering',
       summary:
         'Designing multi-cloud topologies (AWS, GCP, Azure, OCI), Kubernetes control planes, automated IaC/CI-CD pipelines, and Zero Trust developer platforms like RAIOS.',
-      tags: ['Kubernetes', 'AWS / GCP / Azure / OCI', 'Terraform & Ansible', 'ZTrust & Fiber'],
+      tags: ['Kubernetes', 'AWS / GCP / Azure / OCI', 'Terraform & Ansible', 'Zero Trust Identity', 'Secure Mesh Networking'],
     },
     {
       title: 'Stateful & Distributed Data Systems',
@@ -141,6 +141,32 @@ export const profile = {
         'Led the systems engineering team for workstation hardware support, OS deployment, and patching.',
         'Increased customer retention by 35% by piloting and scaling an office-wide IT Concierge Service program.',
       ],
+    },
+  ],
+  enterpriseWork: [
+    {
+      domain: 'Banking · Stateful Reliability',
+      title: 'Low-Downtime Stateful Migration to Cloud',
+      summary:
+        'Migrated mission-critical stateful database workloads to cloud with multi-site HA/DR, data gravity planning, and minimal-disruption cutovers aligned with MAS TRM governance and audit requirements.',
+      outcome: 'Production cloud migration with minimal business disruption and sustained high availability',
+      tags: ['Aurora PostgreSQL', 'Oracle RAC / ExaCC', 'DMS', 'Multi-Site HA/DR', 'MAS TRM'],
+    },
+    {
+      domain: 'Telecom & Insurance · Data Platforms',
+      title: 'Distributed Analytics Platform Across Multi-Cloud',
+      summary:
+        'Architected S3/Parquet analytics and columnar data platforms across AWS, GCP, Azure, and OCI — addressing data gravity, commercial licensing cost, and high-throughput enterprise reporting.',
+      outcome: 'Lower commercial licensing overhead, faster analytics, and a cloud-agnostic data foundation',
+      tags: ['S3 / Athena', 'BigQuery', 'Dataproc', 'Parquet', 'FinOps Optimization'],
+    },
+    {
+      domain: 'Enterprise Operations · Technical Leadership',
+      title: 'High-Severity Incident Leadership & APAC Advisory',
+      summary:
+        'Led high-severity incident bridges for large-scale cloud and data platforms under pressure. Advised 1,000+ channel partners and enterprise teams across APAC on HA/DR architectures, and trained 500+ engineers.',
+      outcome: 'Faster recovery, fewer repeat incidents, and engineering teams upskilled on stateful reliability',
+      tags: ['Incident Command', 'HA/DR Design', 'APAC Advisory', 'Engineer Enablement'],
     },
   ],
   education: [
