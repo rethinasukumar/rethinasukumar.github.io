@@ -1,7 +1,7 @@
 ---
 title: "Zero-Overhead Local AI Diagnostics in RAIOS (AIOps Without Cluster Bloat)"
 description: "How RAIOS integrates Docker Desktop's native Model Runner to power automated Kubernetes and workload diagnostics (raios ai / raios diagnose) with 0 MiB of RAM consumed inside the cluster."
-pubDate: 2026-06-14
+pubDate: 2026-12-27
 tags: ["AI Systems", "AIOps", "RAIOS", "Kubernetes", "Local LLM"]
 readingTime: "4 min read"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Why I Built RAIOS: Running a Persistent Multi-Cloud K8s Region in ~464 MiB RAM"
 description: "Lessons from 20+ years in enterprise database & cloud reliability that led to building a real, persistent local Kubernetes cloud instead of mocking APIs."
-pubDate: 2026-04-10
+pubDate: 2026-12-24
 tags: ["RAIOS", "Kubernetes", "Cloud", "Databases", "Open Source"]
 readingTime: "4 min read"
 ---
