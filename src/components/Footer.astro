@@ -4,12 +4,17 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="mt-16 border-t border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-950/40">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400">
-    <p>© {year} {profile.name}. Built with Astro & Tailwind CSS.</p>
-    <div class="flex items-center gap-4">
-      <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">GitHub</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">LinkedIn</a>
-      <a href={profile.links.raiosWeb} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">RAIOS</a>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-gray-500 dark:text-gray-400">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© {year} {profile.name}. Built with Astro &amp; Tailwind CSS.</p>
+      <div class="flex items-center gap-4">
+        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">GitHub</a>
+        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">LinkedIn</a>
+        <a href={profile.links.raiosWeb} target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">RAIOS</a>
+      </div>
     </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 text-center sm:text-left">
+      Personal site and open-source projects (including RAIOS). Views are my own and not affiliated with my employer.
+    </p>
   </div>
 </footer>

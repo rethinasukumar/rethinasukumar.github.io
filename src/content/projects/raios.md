@@ -29,3 +29,5 @@ git clone https://github.com/rethinasukumar/raios.git && cd raios
 pip install -e ".[controlplane]"
 raios region init && raios region deploy
 ```
+
+*Status: Personal open-source project for local development and learning. Not affiliated with my employer; not intended for production use.*
