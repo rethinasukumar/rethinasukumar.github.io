@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RaiosArchitecture from '../components/RaiosArchitecture.astro';
+import BlueprintDiagram from '../components/BlueprintDiagram.astro';
+import { profile } from '../data/profile';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const companionModules = allProjects.filter((p) => p.id !== 'raios');
+
+const recentNotes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout title={`${profile.name} — ${profile.role}`} description={profile.bio}>
+  <div class="space-y-12">
+    <!-- Hero Intro -->
+    <section class="space-y-4">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
+        {profile.headline}
+      </h1>
+
+      <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+        I spend my days keeping large-scale cloud and data platforms reliable under pressure — and my spare time
+        building <a href="/projects/raios" class="text-gray-900 dark:text-white font-medium underline decoration-blue-500/50 underline-offset-4 hover:text-blue-600 dark:hover:text-sky-400">RAIOS</a>,
+        a personal distributed Kubernetes cloud that runs persistent data services and local AI diagnostics on a
+        single laptop.
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href="/projects"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-gray-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-gray-800 dark:hover:bg-sky-400 transition-colors"
+        >
+          Explore Projects
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/about"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-gray-400 dark:hover:border-gray-600 transition-colors"
+        >
+          About &amp; Experience
+        </a>
+      </div>
+    </section>
+
+    <!-- Architecture Focus Pillars -->
+    <section aria-labelledby="pillars-heading" class="space-y-4">
+      <h2 id="pillars-heading" class="text-lg font-bold tracking-tight text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-800 pb-2.5">
+        Architecture Focus
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {profile.pillars.map((pillar) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white leading-snug">
+                {pillar.title}
+              </h3>
+              <p class="mt-2 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                {pillar.summary}
+              </p>
+            </div>
+            <p class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] font-mono text-gray-500 dark:text-gray-400">
+              {pillar.tags.join(' · ')}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Flagship Open Source Spotlight: RAIOS -->
+    <section aria-labelledby="raios-heading">
+      <div class="relative overflow-hidden rounded-2xl border border-blue-200/80 dark:border-sky-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/30">
+            Flagship Open-Source Project
+          </span>
+          <span class="font-mono text-xs text-slate-300">~464 MiB RAM · Windows / macOS / Linux</span>
+        </div>
+
+        <div>
+          <h2 id="raios-heading" class="text-xl sm:text-2xl font-bold tracking-tight">
+            RAIOS — Your Personal Distributed Cloud
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            <strong class="text-white">Don't Mock the Cloud. Run It.</strong> A persistent local Kubernetes control plane
+            running PostgreSQL, FerretDB, Redis, Silo S3, OCI Registry, ZTrust, and Fiber with multi-cloud API
+            compatibility plus zero-overhead local AI diagnostics (<code class="text-sky-300">raios ai</code> /
+            <code class="text-sky-300">raios diagnose</code>).
+          </p>
+        </div>
+
+        <RaiosArchitecture compact />
+
+        <pre class="rounded-lg bg-slate-950/80 border border-slate-800 px-4 py-3 pr-20 text-xs font-mono text-sky-300 overflow-x-auto"><code>git clone https://github.com/rethinasukumar/raios.git &amp;&amp; cd raios
+pip install -e ".[controlplane]"
+raios region init &amp;&amp; raios region deploy</code></pre>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={profile.links.raiosWeb}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-400 text-slate-950 hover:bg-sky-300 transition-colors"
+          >
+            Visit getraios.io ↗
+          </a>
+          <a
+            href={profile.links.raiosRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-slate-500 transition-colors"
+          >
+            GitHub Repository ↗
+          </a>
+          <a
+            href="/projects/raios"
+            class="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-sky-300 hover:text-sky-200 ml-auto"
+          >
+            Architecture details →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAIOS Ecosystem Modules: Fiber & ZTrust -->
+    <section aria-labelledby="modules-heading" class="space-y-4">
+      <div class="flex items-baseline justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-2.5">
+        <h2 id="modules-heading" class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
+          RAIOS Architecture: Fiber &amp; ZTrust
+        </h2>
+        <a href="/projects" class="text-xs sm:text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline">
+          All projects ({allProjects.length}) →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {companionModules.map((mod) => (
+          <a
+            href={`/projects/${mod.id}`}
+            class="group flex flex-col justify-between rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 hover:border-blue-400/70 dark:hover:border-sky-500/50 transition-all shadow-2xs"
+          >
+            <div>
+              <div class="mb-3">
+                <BlueprintDiagram id={mod.id} compact />
+              </div>
+              <span class="font-mono text-[11px] text-blue-600 dark:text-sky-400">{mod.data.category}</span>
+              <h3 class="mt-1.5 text-base font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors leading-snug">
+                {mod.data.title}
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                {mod.data.summary}
+              </p>
+            </div>
+            <p class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] font-mono text-gray-500 dark:text-gray-400">
+              {mod.data.tags.slice(0, 4).join(' · ')}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Advisory & Engineering Leadership Strip -->
+    <section aria-labelledby="leadership-heading" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="leadership-heading" class="text-sm font-bold text-gray-900 dark:text-white">
+            Advisory, Enablement &amp; Technical Leadership
+          </h2>
+          <p class="mt-1 text-xs text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
+            Beyond hands-on architecture and operations, I've advised <strong>1,000+ channel partners &amp; enterprise
+            teams</strong> across APAC on high-availability cloud/data designs and trained <strong>500+ engineers</strong>
+            in production database fundamentals.
+          </p>
+        </div>
+        <a
+          href="/about"
+          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-sky-400 hover:underline"
+        >
+          Full background →
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Technical Notes -->
+    <section aria-labelledby="notes-heading" class="space-y-4">
+      <div class="flex items-baseline justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-2.5">
+        <h2 id="notes-heading" class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
+          Recent Technical Notes
+        </h2>
+        <a href="/notes" class="text-xs sm:text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline">
+          All notes →
+        </a>
+      </div>
+
+      <div class="divide-y divide-gray-200 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60">
+        {recentNotes.map((note) => (
+          <article class="p-5 hover:bg-gray-50/70 dark:hover:bg-gray-800/30 transition-colors">
+            <a href={`/notes/${note.id}`} class="group block">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-500 dark:text-gray-400">
+                <time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate)}</time>
+                <span>·</span>
+                <span>{note.data.readingTime}</span>
+              </div>
+              <h3 class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+                {note.data.title}
+              </h3>
+              <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                {note.data.description}
+              </p>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

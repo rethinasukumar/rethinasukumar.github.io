@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`${note.data.title} — ${profile.name}`}
+  description={note.data.description}
+>
+  <article class="space-y-6">
+    <a href="/notes" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">
+      ← Back to Notes
+    </a>
+
+    <header class="space-y-3 border-b border-gray-200 dark:border-gray-800 pb-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-500 dark:text-gray-400">
+        <time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate)}</time>
+        <span>·</span>
+        <span>{note.data.readingTime}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
+        {note.data.title}
+      </h1>
+
+      <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+        {note.data.description}
+      </p>
+    </header>
+
+    <TableOfContents headings={headings} />
+
+    <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:tracking-tight prose-a:text-blue-600 dark:prose-a:text-sky-400">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

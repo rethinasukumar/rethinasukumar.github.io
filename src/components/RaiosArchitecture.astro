@@ -1,0 +1,111 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<figure class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 sm:p-5 overflow-x-auto">
+  <svg
+    viewBox="0 0 820 340"
+    class:list={['w-full h-auto min-w-[600px]', compact ? 'max-h-[300px]' : '']}
+    role="img"
+    aria-label="RAIOS Architecture Diagram: Multi-Cloud API Gateway, Persistent Kubernetes Data Plane in 464 MiB RAM, and Zero-Overhead Host Local AI Model Runner"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="raios-bg-k8s" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a" />
+        <stop offset="100%" stop-color="#0c192c" />
+      </linearGradient>
+      <linearGradient id="raios-bg-ai" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#042f2e" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#0f172a" />
+      </linearGradient>
+      <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+      </marker>
+      <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+      </marker>
+    </defs>
+
+    <!-- Top Entry Layer: CLI & Web Console -->
+    <rect x="20" y="16" width="245" height="52" rx="10" fill="#111827" stroke="#334155" stroke-width="1.2" />
+    <text x="142" y="38" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Developer CLI &amp; SDKs</text>
+    <text x="142" y="55" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">aws · gcloud · az · raios CLI</text>
+
+    <rect x="285" y="16" width="245" height="52" rx="10" fill="#111827" stroke="#334155" stroke-width="1.2" />
+    <text x="407" y="38" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Visual Control Plane</text>
+    <text x="407" y="55" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">localhost:8080/console</text>
+
+    <rect x="555" y="16" width="245" height="52" rx="10" fill="#111827" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.2" />
+    <text x="677" y="38" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">AIOps Diagnostics CLI</text>
+    <text x="677" y="55" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">raios ai · raios diagnose</text>
+
+    <!-- Arrows down -->
+    <line x1="142" y1="68" x2="210" y2="100" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+    <line x1="407" y1="68" x2="340" y2="100" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+    <line x1="677" y1="68" x2="677" y2="104" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+    <!-- Left Main Box: Persistent Kubernetes Region (~464 MiB RAM) -->
+    <rect x="20" y="104" width="510" height="220" rx="14" fill="url(#raios-bg-k8s)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4" />
+    <text x="38" y="128" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PERSISTENT KUBERNETES REGION</text>
+    <rect x="380" y="114" width="134" height="20" rx="6" fill="#0ea5e9" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.35" />
+    <text x="447" y="128" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">~464 MiB RAM</text>
+
+    <!-- Multi-Cloud API Gateway Bar -->
+    <rect x="38" y="144" width="474" height="34" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1" />
+    <text x="275" y="165" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Multi-Cloud Control Plane &amp; API Gateway (AWS / GCP / Azure Mapping)</text>
+
+    <!-- Stateful Services Row 1 -->
+    <rect x="38" y="192" width="110" height="52" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="93" y="214" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">PostgreSQL</text>
+    <text x="93" y="231" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">StatefulSet+PVC</text>
+
+    <rect x="159" y="192" width="110" height="52" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="214" y="214" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">FerretDB v2</text>
+    <text x="214" y="231" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">MongoDB API</text>
+
+    <rect x="280" y="192" width="110" height="52" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="335" y="214" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Redis</text>
+    <text x="335" y="231" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Cache / PubSub</text>
+
+    <rect x="401" y="192" width="111" height="52" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="456" y="214" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Silo S3</text>
+    <text x="456" y="231" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Object Storage</text>
+
+    <!-- Platform Services Row 2 -->
+    <rect x="38" y="256" width="150" height="48" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="113" y="277" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">OCI Registry</text>
+    <text x="113" y="293" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Local Images</text>
+
+    <rect x="200" y="256" width="150" height="48" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="275" y="277" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">ZTrust</text>
+    <text x="275" y="293" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Zero Trust &amp; TLS</text>
+
+    <rect x="362" y="256" width="150" height="48" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="437" y="277" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Fiber</text>
+    <text x="437" y="293" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Mesh Networking</text>
+
+    <!-- Bridge Arrow between K8s Telemetry and Host AI -->
+    <line x1="530" y1="214" x2="553" y2="214" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-emerald)" />
+
+    <!-- Right Box: Host-Level AI Runtime (0 MiB K8s Overhead) -->
+    <rect x="555" y="104" width="245" height="220" rx="14" fill="url(#raios-bg-ai)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4" />
+    <text x="573" y="128" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">HOST-LEVEL AI RUNTIME</text>
+
+    <rect x="573" y="144" width="209" height="58" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.4" />
+    <text x="677" y="167" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Docker Model Runner</text>
+    <text x="677" y="185" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">0 MiB RAM inside K8s</text>
+
+    <rect x="573" y="216" width="209" height="88" rx="8" fill="#0f172a" stroke="#334155" />
+    <text x="677" y="238" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Local-First AIOps Loop</text>
+    <text x="677" y="257" text-anchor="middle" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="10.5">• Inspects pod &amp; PVC events</text>
+    <text x="677" y="274" text-anchor="middle" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="10.5">• Zero external data egress</text>
+    <text x="677" y="291" text-anchor="middle" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="10.5">• Windows / macOS / Linux</text>
+  </svg>
+  <figcaption class="mt-2.5 text-center text-[11px] font-mono text-slate-400">
+    RAIOS decouples persistent Kubernetes stateful services (~464 MiB RAM) from host-native LLM diagnostics (0 MiB cluster overhead).
+  </figcaption>
+</figure>

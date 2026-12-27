@@ -1,0 +1,107 @@
+---
+import { profile } from '../data/profile';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Notes', href: '/notes' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-gray-200/80 dark:border-gray-800/80 bg-[#fafafa]/85 dark:bg-[#0b0f19]/85 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="font-bold text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-sky-400 transition-colors text-base sm:text-lg tracking-tight">
+      {profile.name}
+    </a>
+
+    <div class="flex items-center gap-2 sm:gap-5">
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
+              isActive(link.href)
+                ? 'bg-gray-200/70 dark:bg-gray-800 text-gray-900 dark:text-white'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/60',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href={profile.links.raiosWeb}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium text-blue-600 dark:text-sky-400 hover:bg-blue-50 dark:hover:bg-sky-500/10 transition-colors"
+        >
+          RAIOS
+          <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      </nav>
+
+      <ThemeToggle />
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 cursor-pointer"
+      >
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 space-y-1">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class:list={[
+          'block px-3 py-2 rounded-md text-sm font-medium',
+          isActive(link.href)
+            ? 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white'
+            : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/60',
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href={profile.links.raiosWeb}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block px-3 py-2 rounded-md text-sm font-medium text-blue-600 dark:text-sky-400"
+    >
+      RAIOS ↗
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const open = !menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  })();
+</script>

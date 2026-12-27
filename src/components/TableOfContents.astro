@@ -1,0 +1,33 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{items.length >= 4 && (
+  <nav
+    aria-label="Table of contents"
+    class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 text-xs"
+  >
+    <p class="font-mono font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">
+      On this page
+    </p>
+    <ul class="space-y-1.5">
+      {items.map((h) => (
+        <li class:list={[h.depth === 3 ? 'pl-3' : '']}>
+          <a
+            href={`#${h.slug}`}
+            class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-sky-400 transition-colors"
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

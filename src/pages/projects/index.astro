@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RaiosArchitecture from '../../components/RaiosArchitecture.astro';
+import BlueprintDiagram from '../../components/BlueprintDiagram.astro';
+import { profile } from '../../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', 'Core Platform', 'Networking & Mesh', 'Zero-Trust Security'];
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description="Open-source distributed cloud engineering: RAIOS Core Platform, RAIOS Fiber encrypted mesh, and RAIOS ZTrust Zero-Trust IAM."
+>
+  <div class="space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+        Open-Source Projects
+      </h1>
+      <p class="text-base text-gray-600 dark:text-gray-400 max-w-2xl">
+        Architecture deep dives into <strong>RAIOS</strong> — spanning its persistent Kubernetes control plane,
+        <strong>RAIOS Fiber</strong> encrypted multi-laptop mesh, and <strong>RAIOS ZTrust</strong> Zero-Trust IAM
+        policy engine.
+      </p>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-filter={cat}
+          class:list={[
+            'project-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer border',
+            idx === 0
+              ? 'bg-gray-900 dark:bg-sky-500 text-white dark:text-slate-950 border-gray-900 dark:border-sky-500'
+              : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {projects.map((project) => (
+        <article
+          data-category={project.data.category}
+          class:list={[
+            'project-card flex flex-col justify-between rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-6 hover:border-blue-400/70 dark:hover:border-sky-500/50 transition-all shadow-2xs',
+            project.id === 'raios' ? 'md:col-span-2' : '',
+          ]}
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono font-medium px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-sky-500/10 text-blue-700 dark:text-sky-300 border border-blue-200/70 dark:border-sky-500/20">
+                {project.data.category}
+              </span>
+              <span class="font-mono text-gray-500 dark:text-gray-400">{project.data.period}</span>
+            </div>
+
+            <h2 class="mt-3 text-lg sm:text-xl font-bold text-gray-900 dark:text-white leading-snug">
+              <a href={`/projects/${project.id}`} class="hover:text-blue-600 dark:hover:text-sky-400 transition-colors">
+                {project.data.title}
+              </a>
+            </h2>
+
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              {project.data.summary}
+            </p>
+
+            <div class="mt-4">
+              {project.id === 'raios' ? (
+                <RaiosArchitecture compact />
+              ) : (
+                <BlueprintDiagram id={project.id} compact />
+              )}
+            </div>
+
+            <p class="mt-3.5 text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 rounded-md px-3 py-2">
+              {project.data.impact}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+            <p class="text-xs font-mono text-gray-500 dark:text-gray-400">
+              {project.data.tags.join(' · ')}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+              <a href={`/projects/${project.id}`} class="text-blue-600 dark:text-sky-400 hover:underline">
+                Read architecture →
+              </a>
+              {project.data.liveUrl && (
+                <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                  getraios.io ↗
+                </a>
+              )}
+              {project.data.repoUrl && (
+                <a href={project.data.repoUrl} target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                  GitHub ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.project-filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    const activeClasses = ['bg-gray-900', 'dark:bg-sky-500', 'text-white', 'dark:text-slate-950', 'border-gray-900', 'dark:border-sky-500'];
+    const inactiveClasses = ['bg-white', 'dark:bg-gray-900', 'text-gray-600', 'dark:text-gray-300', 'border-gray-200', 'dark:border-gray-800'];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.classList.remove(...activeClasses);
+          b.classList.add(...inactiveClasses);
+        });
+        btn.classList.remove(...inactiveClasses);
+        btn.classList.add(...activeClasses);
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (selected === 'All' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  })();
+</script>

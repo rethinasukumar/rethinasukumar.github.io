@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile } from '../../data/profile';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const notesByYear = notes.reduce<Record<number, typeof notes>>((acc, note) => {
+  const year = note.data.pubDate.getFullYear();
+  acc[year] = acc[year] || [];
+  acc[year].push(note);
+  return acc;
+}, {});
+
+const years = Object.keys(notesByYear)
+  .map(Number)
+  .sort((a, b) => b - a);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`Technical Notes — ${profile.name}`}
+  description="Field notes on database reliability engineering, cloud migrations, Kubernetes, and distributed systems."
+>
+  <div class="space-y-8">
+    <div class="space-y-3">
+      <div class="flex items-center justify-between gap-4">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+          Technical Notes
+        </h1>
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-sky-400 transition-colors"
+        >
+          RSS Feed
+        </a>
+      </div>
+      <p class="text-base text-gray-600 dark:text-gray-400 max-w-2xl">
+        Field notes, architecture write-ups, and lessons from operating production databases and building RAIOS.
+      </p>
+    </div>
+
+    <div class="space-y-10">
+      {years.map((year) => (
+        <section aria-labelledby={`year-${year}`} class="space-y-4">
+          <h2 id={`year-${year}`} class="font-mono text-sm font-semibold text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800 pb-2">
+            {year} <span class="text-gray-400 dark:text-gray-600">({notesByYear[year].length})</span>
+          </h2>
+
+          <div class="space-y-4">
+            {notesByYear[year].map((note) => (
+              <article class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5 hover:border-blue-400/70 dark:hover:border-sky-500/50 transition-colors">
+                <a href={`/notes/${note.id}`} class="group block">
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-500 dark:text-gray-400">
+                    <time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate)}</time>
+                    <span>·</span>
+                    <span>{note.data.readingTime}</span>
+                  </div>
+                  <h3 class="mt-1.5 text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+                    {note.data.title}
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {note.data.description}
+                  </p>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title={`About & Experience — ${profile.name}`}
+  description="Cloud & Data Platform Architect with 20+ years across distributed data infrastructure, Kubernetes control planes, multi-cloud migrations, and AI systems."
+>
+  <div class="space-y-12">
+    <!-- Summary -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+          About Me
+        </h1>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-700 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          Print / Save PDF
+        </button>
+      </div>
+      <p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+        Hi, I'm Rethina, a <strong>Cloud &amp; Data Platform Architect</strong> based in Singapore.
+      </p>
+      <p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+        For two decades, I've worked across banking, telecommunications, insurance, and enterprise environments,
+        designing distributed data platforms, leading high-severity incident bridges, and migrating complex stateful
+        workloads to the cloud with minimal disruption.
+      </p>
+      <p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+        My work sits at the intersection of multi-cloud architecture (AWS, GCP, Azure, OCI), stateful reliability,
+        and practical AI infrastructure.
+      </p>
+      <p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+        Outside my day job, I build
+        <a href={profile.links.raiosWeb} target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-sky-400 font-medium hover:underline">RAIOS</a>,
+        Your Personal Distributed Cloud, born from a simple belief:
+      </p>
+      <blockquote class="border-l-2 border-blue-600 dark:border-sky-400 pl-4 py-0.5 text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
+        Don't Mock the Cloud. Run It.
+      </blockquote>
+      <p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+        Instead of simulating cloud APIs, RAIOS runs a real, persistent Kubernetes-powered cloud across your own
+        machines, bringing together cloud regions, storage, databases, and failover capabilities.
+      </p>
+    </section>
+
+    <!-- Architecture Focus -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-800 pb-2">
+        Architecture &amp; Platform Focus
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {profile.pillars.map((pillar) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4">
+            <h3 class="text-sm font-bold text-gray-900 dark:text-white">{pillar.title}</h3>
+            <p class="mt-2 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{pillar.summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Core Technical Expertise -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-800 pb-2">
+        Core Technical &amp; Engineering Expertise
+      </h2>
+      <div class="space-y-4">
+        {profile.skills.map((group) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 sm:p-5">
+            <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">
+              {group.category}
+            </h3>
+            <ul class="space-y-1.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              {group.items.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="space-y-5">
+      <h2 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-800 pb-2">
+        Work Experience
+      </h2>
+
+      <div class="space-y-6">
+        {profile.experience.map((job) => (
+          <article class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                  {job.role}
+                </h3>
+                <p class="text-sm font-medium text-blue-600 dark:text-sky-400">
+                  {job.company} · <span class="text-gray-500 dark:text-gray-400 font-normal">{job.location}</span>
+                </p>
+              </div>
+              <span class="font-mono text-xs text-gray-500 dark:text-gray-400 shrink-0">
+                {job.period}
+              </span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5 leading-relaxed">
+              {job.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Certifications & Education -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5">
+        <h2 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+          Certifications
+        </h2>
+        <ul class="space-y-3">
+          {profile.certifications.map((cert) => (
+            <li class="flex flex-col">
+              <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{cert.name}</span>
+              <span class="text-xs text-gray-500 dark:text-gray-400">{cert.issuer}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5">
+        <h2 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+          Education
+        </h2>
+        <div class="space-y-4">
+          {profile.education.map((edu) => (
+            <div>
+              <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{edu.institution}</h3>
+              <ul class="mt-1.5 space-y-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400 list-disc pl-4">
+                {edu.degrees.map((deg) => (
+                  <li>{deg}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import AuthorSidebar from '../components/AuthorSidebar.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showSidebar?: boolean;
+}
+
+const {
+  title = `${profile.name} — ${profile.role}`,
+  description = profile.bio,
+  showSidebar = true,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: 'https://rethinasukumar.github.io',
+  image: 'https://rethinasukumar.github.io/avatar.jpg',
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.location,
+    addressCountry: 'SG',
+  },
+  sameAs: [
+    profile.links.github,
+    profile.links.linkedin,
+    profile.links.raiosWeb,
+    profile.links.raiosRepo,
+  ],
+  knowsAbout: [
+    'Cloud Architecture',
+    'Platform Engineering',
+    'Distributed Data Systems',
+    'Database Reliability Engineering',
+    'Kubernetes',
+    'PostgreSQL',
+    'Oracle',
+    'AI Systems',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Notes`} href="/rss.xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / LinkedIn / X -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/og-image.png', Astro.site)} />
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#0b0f19] text-gray-900 dark:text-gray-100">
+    <Header />
+
+    <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      {showSidebar ? (
+        <div class="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)] gap-8 lg:gap-10">
+          <AuthorSidebar />
+          <main class="min-w-0">
+            <slot />
+          </main>
+        </div>
+      ) : (
+        <main class="min-w-0">
+          <slot />
+        </main>
+      )}
+    </div>
+
+    <Footer />
+
+    <!-- Copy-to-clipboard button for all code blocks -->
+    <script is:inline>
+      (() => {
+        document.querySelectorAll('pre').forEach((pre) => {
+          if (pre.dataset.copyBound) return;
+          pre.dataset.copyBound = 'true';
+          pre.style.position = 'relative';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Copy';
+          btn.setAttribute('aria-label', 'Copy code to clipboard');
+          btn.className =
+            'absolute top-2.5 right-2.5 px-2 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer';
+
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+            try {
+              await navigator.clipboard.writeText(code.trim());
+              btn.textContent = 'Copied!';
+              setTimeout(() => {
+                btn.textContent = 'Copy';
+              }, 1600);
+            } catch (_) {
+              btn.textContent = 'Failed';
+              setTimeout(() => {
+                btn.textContent = 'Copy';
+              }, 1600);
+            }
+          });
+
+          pre.appendChild(btn);
+        });
+      })();
+    </script>
+  </body>
+</html>
