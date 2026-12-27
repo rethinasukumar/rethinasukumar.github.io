@@ -1,53 +1,45 @@
 ---
-title: "Data Gravity Is Why Your Cloud Migration Will Fail"
-description: "Moving compute to the cloud is a sprint. Moving stateful data is physics — why network bandwidth, replication lag, and query plans decide whether a migration succeeds."
+title: "Data Gravity Is Why Cloud Migrations Stall"
+description: "Moving compute to the cloud is straightforward; moving live stateful data comes down to network bandwidth, replication lag, and query behavior."
 pubDate: 2026-12-25
 tags: ["Data Gravity", "Cloud Migration", "Stateful Systems", "Architecture"]
 readingTime: "4 min read"
 ---
 
-Most cloud migration slide decks treat the database like just another box in the architecture diagram.
+Most cloud migration plans treat the database like just another component on an architecture diagram. Containers and infrastructure-as-code make moving application servers straightforward, so teams often assume the database cutover will follow the same schedule.
 
-You containerize the app, wire up Terraform, spin up a managed database in the target region, and schedule a weekend cutover. On paper, it looks clean.
+In practice, stateful data behaves very differently from compute. Moving terabytes of active transactional data while keeping downtime bounded comes down to a few practical constraints.
 
-In production, **compute is light and data is heavy.** That weight is *data gravity* — and ignoring it is the fastest way to turn a planned migration into an aborted weekend rollback.
+## Physical limits of moving state
 
-## 1. Moving compute is a deployment. Moving state is physics.
+Stateless services can be redeployed in seconds. A busy database accepting continuous writes cannot. Every large migration runs into three physical constraints:
 
-You can redeploy a stateless microservice in thirty seconds. You cannot redeploy terabytes of live transactional data that is still taking thousands of writes per second.
-
-Every real migration runs into hard physical limits:
 - **Network throughput** between on-premises data centers and cloud VPCs.
-- **Storage IOPS and write amplification** during bulk loads and secondary index rebuilds.
-- **Change-rate velocity** — if your source generates redo or WAL faster than your CDC pipeline can apply it, the cutover window never closes.
+- **Storage IOPS and write amplification** during bulk loads and secondary index builds.
+- **Write velocity:** if the source generates redo or WAL faster than the replication or CDC pipeline can apply it, the cutover window never shrinks to an acceptable size.
 
-If you haven't measured those three numbers on realistic data before booking the cutover, you aren't planning a migration — you're hoping for one.
+Measuring these numbers against realistic data early in the project saves a lot of pain later.
 
-## 2. The hidden trap: applications pull toward their data
+## Application latency and coupling
 
-Data gravity doesn't just slow down the initial copy. It pulls everything around it.
+Data gravity also affects everything connected to the database. If an application tier moves to the cloud while its primary database stays on-premises, a service that previously ran dozens of sub-millisecond queries per request suddenly pays tens of milliseconds of network round-trip latency on every call. Even when CPU utilization looks low, end-to-end response times degrade quickly.
 
-Move an application tier to the cloud while leaving its core database on-premises, and a chatty service that used to make 40 sub-millisecond queries per request suddenly pays 15–30 milliseconds of round-trip latency on every single call. Response times collapse even though CPU graphs look idle.
+Tightly coupled applications and databases usually need to move together, or the access pattern has to be adjusted before splitting them across networks.
 
-You either move the tightly coupled workloads together, redesign the access pattern, or accept that latency will dictate your architecture for you.
+## Benchmarking before scaling up
 
-## 3. Benchmark standard compute before throwing hardware at it
+When a logical restore or CDC stream runs slowly during testing, the tempting fix is to provision much larger instances or oversized clusters. Often, the real bottleneck is default tool concurrency, EBS/disk throughput ceilings, or inline index creation competing for I/O.
 
-When a logical restore or CDC apply runs slow in testing, the default reaction is to over-provision massive instances or throw money at oversized clusters.
+Benchmarking restore parallelism, batch sizes, and storage settings on standard compute regularly cuts migration time substantially without unnecessary infrastructure spend.
 
-More often than not, the bottleneck isn't raw CPU — it's **default tool concurrency, disk throughput ceilings, or inline index builds** fighting the storage subsystem. Benchmarking restore parallelism and I/O tuning on standard compute frequently cuts migration windows in half without inflating your cloud bill.
+## Cutover gates and rollback
 
-## 4. Cutover is not the finish line — rollback is the safety net
+A solid migration runbook spends as much time on verification and rollback criteria as on the forward steps:
 
-A senior migration plan spends as much time on the **abort criteria** as on the cutover runbook:
-- **Automated parity gates:** Row counts and checksums verified before opening traffic.
-- **Query plan replay:** Representative production queries tested on the target engine *before* cutover so you don't discover a missing index at 9:00 AM Monday.
-- **Deterministic fallback:** A clean reverse-sync or freeze boundary so if latency or data anomalies appear after switchover, you have a controlled way back instead of improvising on a live bridge.
+- **Data parity checks:** automated row counts and checksums completed before switching traffic.
+- **Query plan testing:** representative production queries replayed against the target engine ahead of time so execution-plan regressions don't surface on Monday morning.
+- **Clear rollback boundaries:** a defined freeze window or reverse-sync path so the team can fall back cleanly if unexpected latency or data issues appear right after cutover.
 
-## Why local-first stateful testing matters
+## Testing with real state locally
 
-One reason teams underestimate data gravity is that local dev environments rarely run real persistent databases, real object storage, or real replication topologies.
-
-That's why **[RAIOS](https://www.getraios.io/)** runs real persistent Kubernetes StatefulSets — PostgreSQL, FerretDB, Redis, and S3 — directly on your own machines, with multi-machine federation and failover. When you build and rehearse against real state from day one, data gravity stops being a surprise on cutover weekend.
-
-**Don't Mock the Cloud. Run It.**
+Teams often underestimate stateful behavior because local development environments rarely include persistent databases, object storage, or failover topologies. Building [RAIOS](https://www.getraios.io/) around real persistent Kubernetes StatefulSets—PostgreSQL, FerretDB, Redis, and S3 across local machines—came directly from wanting to test real state and failover early instead of discovering surprises on cutover weekend.

@@ -1,69 +1,53 @@
 ---
 title: "What a High-Severity Incident Bridge Actually Needs"
-description: "Lessons from 20 years operating stateful systems in banking, telecom, and insurance — why most sev-1 incidents escalate in the room, not in the database."
+description: "Field notes from two decades operating stateful systems in banking, telecom, and insurance — why running the room matters as much as the database."
 pubDate: 2026-12-27
 tags: ["Incident Command", "Stateful Systems", "Reliability", "Leadership"]
 readingTime: "4 min read"
 ---
 
-The database is not the hardest part of a Sev-1.
+In most Sev-1 incidents involving a core database, the technical fix is rarely the hardest part. Running the incident bridge is.
 
-**The bridge is.**
+When forty people join a call, monitoring tools disagree, and leadership is asking for an ETA, a single rushed command can turn a temporary outage into data loss. Over the years, I've noticed that high-severity bridges usually go smoothly or spiral based on a few simple habits.
 
-Forty people on a call. Three dashboards showing different truths. Executives asking for an ETA. And one wrong command can turn downtime into data loss.
+## Mitigate before you diagnose
 
-I've led enough of these bridges to know: most incidents don't get worse because of technology. They get worse because of how we run the room.
+During the first fifteen minutes, finding the exact root cause is secondary to restoring service. Rolling back a recent change, failing over to a healthy standby, shedding non-critical traffic, or isolating a degraded node should come first. Deep root-cause analysis belongs in the post-incident review with full logs and a clear head.
 
-## 1. First, stop the bleeding. Don't find root cause.
+With stateful systems, keeping a failing primary online just to inspect it often makes things worse: replication falls further behind, logs pile up, and recovery takes longer. Stabilize the workload first, then investigate.
 
-In the first 15 minutes, root cause does not matter. **Mitigation matters.**
+## Clear roles on the call
 
-Roll back. Fail over. Shed load. Isolate the bad node. Get the business running again, even in a degraded state. Root cause is for tomorrow — with logs, sleep, and no audience.
+A productive bridge relies on clear separation of responsibilities:
 
-In stateful systems, curiosity can kill data. I've seen engineers keep a failing primary alive just to "understand it," while replication fell further behind and recovery got harder.
+- **Incident Lead:** makes the call on next steps and stays off the keyboard.
+- **Scribe:** records actions, decisions, and timestamps in one place.
+- **Operator:** the single person executing commands in production.
+- **Support engineers:** inspect read-only diagnostics and prepare the next step without running changes independently.
 
-Stabilize first. Learn second.
+Things break down quickly when several engineers run fixes in parallel. Nobody can tell which action helped, which made things worse, or how to cleanly reverse course.
 
-## 2. One voice, one scribe, one pair of hands
+## Check the database state first
 
-A good bridge has clear roles:
-- **Incident Lead** decides — and does not type.
-- **Scribe** writes down every action, with timestamps.
-- **Operator** is the only person touching production.
-- **Everyone else** observes, prepares the next step, and waits.
+When CPU spikes or latency jumps, application dashboards and network graphs only show symptoms. Before making a failover or recovery decision, I check the underlying state directly:
 
-A bad bridge has five smart engineers running five fixes at the same time. Nobody knows which change helped, which made it worse, or how to undo it. Smart people, no structure, longer outage.
+- Current primary and standby role status
+- Replication lag and redo/WAL apply rate
+- Last committed transaction or LSN/SCN position
+- Any risk of split-brain if we promote a standby
 
-## 3. State is the truth. Dashboards lie.
+Stateless services can be recycled and forgotten. Stateful systems hold financial records, orders, and customer data. Losing track of state turns an availability incident into a much harder data reconciliation problem.
 
-CPU is high. Memory looks fine. The app team says it's the network. The network team says it's the database.
+## Communicate what you don't know
 
-I always ask the same questions first:
-- What is the actual database state?
-- What is the replication lag?
-- What was the last committed transaction?
-- Are we at risk of split-brain?
+Long stretches of silence on a bridge create side chats and conflicting assumptions. Saying *"we haven't confirmed failover safety yet, we're checking replication lag now, next update in five minutes"* keeps everyone aligned and gives stakeholders something concrete to work with. Regular, factual updates every few minutes do more to calm a bridge than working silently for half an hour.
 
-Dashboards show symptoms. **State shows truth.** For stateless apps, you can kill a pod and move on. For stateful systems, state *is* the business — money, orders, customer records. If you lose track of state, you don't have an outage; you have a reconciliation problem.
+## Be careful with restarts
 
-## 4. Say what you don't know, out loud
+Restarting a stateless service is routine. Restarting a database or stateful storage node should always be a deliberate decision. An unplanned restart can clear diagnostic memory, interrupt crash recovery, or extend downtime significantly.
 
-The most calming sentence on a bridge is not "we fixed it." It's this:
+Before restarting a stateful service, the team should be able to answer two questions clearly: what in-flight state could be affected, and how long will recovery take once it comes back up?
 
-> *"I don't know if failover is safe yet. We are checking replication now. Next update in five minutes."*
+## Practicing recovery locally
 
-Silence creates panic. Panic creates side chats. Side chats create conflicting instructions. A boring update every five minutes calms executives more than a brilliant engineer working silently for 30 minutes. Leadership on a bridge is mostly communication discipline.
-
-## 5. The most dangerous sentence: "Just restart it"
-
-For a stateless service, restart is a reflex. **For a stateful system, restart is a decision.**
-
-Restart can destroy evidence, interrupt crash recovery, or turn a slow system into a corrupted one. Sometimes restart is right — but it should never be casual. Before anyone restarts anything, I want one answer: *what state will we lose, and can we get it back?* If nobody can answer, nobody touches it.
-
-## Why I still practice this locally
-
-You cannot learn any of this from mocked cloud APIs. Mocks don't have replication lag. Mocks don't split-brain. Mocks don't punish a bad restart.
-
-That's part of why I built **[RAIOS](https://www.getraios.io/)** — a real, persistent Kubernetes region on a laptop, with real PostgreSQL, real storage, and real failover across machines, so you can break state safely, practice recovery, and learn what actually happens.
-
-**Don't Mock the Cloud. Run It.** Then break it safely, before production breaks it for you.
+Mocked cloud APIs don't behave like real production systems—they don't build up replication lag, hit storage bottlenecks, or punish a hasty restart. Part of the reason I built [RAIOS](https://www.getraios.io/) is to have a real, persistent Kubernetes region with PostgreSQL, storage, and multi-machine failover that can be broken and recovered safely on local hardware before dealing with the real thing in production.
